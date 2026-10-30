@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | TaskFlow</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #022E4C;
+            color: #e2d9cb;
+            padding: 30px 20px;
+        }
+
+        form {
+            max-width: 550px;
+            margin: 30px auto;
+            background-color: #517493;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        input, textarea, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 18px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #56061d;
+            color: #e2d9cb;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #e2d9cb;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Edit Task</h1>
+
+    {% if error %}
+        <p>{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label for="title">Task Title *</label>
+        <input
+            type="text"
+            id="title"
+            name="title"
+            value="{{ task['title'] }}"
+            maxlength="120"
+            required
+        >
+
+        <label for="description">Description</label>
+        <textarea
+            id="description"
+            name="description"
+            rows="4"
+        >{{ task['description'] }}</textarea>
+
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+            <option value="Low"
+                {% if task['priority'] == 'Low' %}selected{% endif %}>
+                Low
+            </option>
+            <option value="Medium"
+                {% if task['priority'] == 'Medium' %}selected{% endif %}>
+                Medium
+            </option>
+            <option value="High"
+                {% if task['priority'] == 'High' %}selected{% endif %}>
+                High
+            </option>
+        </select>
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="Pending"
+                {% if task['status'] == 'Pending' %}selected{% endif %}>
+                Pending
+            </option>
+            <option value="Completed"
+                {% if task['status'] == 'Completed' %}selected{% endif %}>
+                Completed
+            </option>
+        </select>
+
+        <label for="due_date">Due Date</label>
+        <input
+            type="date"
+            id="due_date"
+            name="due_date"
+            value="{{ task['due_date'] or '' }}"
+        >
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">Back to Dashboard</a></p>
+
+</body>
+</html>

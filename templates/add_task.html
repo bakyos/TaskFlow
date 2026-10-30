@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Task | TaskFlow</title>
+</head>
+<body>
+    <h1>Create a New Task</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="{{ url_for('add_task') }}" method="POST">
+
+        <label for="title">Task Title *</label>
+        <input
+            type="text"
+            id="title"
+            name="title"
+            required
+            maxlength="120"
+            placeholder="e.g. Finish portfolio"
+        >
+
+        <br><br>
+
+        <label for="description">Description</label>
+        <textarea
+            id="description"
+            name="description"
+            rows="4"
+            placeholder="Add more details..."
+        ></textarea>
+
+        <br><br>
+
+        <label for="priority">Priority</label>
+        <select id="priority" name="priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <br><br>
+
+        <label for="due_date">Due Date</label>
+        <input type="date" id="due_date" name="due_date">
+
+        <br><br>
+
+        <button type="submit">Create Task</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">Back to Dashboard</a></p>
+</body>
+</html>
