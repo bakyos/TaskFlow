@@ -1,59 +1,455 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Add Task | TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #f5f0eb;
+            --card: #fffaf6;
+            --burgundy: #4d0e13;
+            --rose: #cba49f;
+            --beige: #d8c4ac;
+            --text: #4d2526;
+            --muted: #8c7771;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--background);
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            padding: 22px 8%;
+            border-bottom: 1px solid #e6dcd3;
+        }
+
+        .navbar {
+            max-width: 1100px;
+            margin: 0 auto;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--rose);
+        }
+
+        .nav-link {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--burgundy);
+        }
+
+        /* MAIN LAYOUT */
+
+        main {
+            flex: 1;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 55px 20px;
+        }
+
+        .form-wrapper {
+            width: 100%;
+            max-width: 560px;
+
+            animation: fade-up 0.6s ease both;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #98716c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: var(--burgundy);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 42px);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* FORM CARD */
+
+        .form-card {
+            padding: 38px;
+            background: var(--card);
+
+            border: 1px solid #eaded4;
+            border-radius: 12px;
+
+            box-shadow: 0 12px 35px rgba(77, 14, 19, 0.07);
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+
+            color: var(--burgundy);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .optional {
+            color: #a18b83;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 14px;
+
+            background: #fffdfb;
+            border: 1px solid #e3d5ca;
+            border-radius: 6px;
+
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #b5a49a;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px rgba(77, 14, 19, 0.08);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* BUTTONS */
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+
+            background: var(--burgundy);
+            color: #fffaf6;
+
+            border: 1px solid var(--burgundy);
+            border-radius: 6px;
+
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                background 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .submit-button:hover {
+            background: #681b21;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--burgundy);
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e6dcd3;
+        }
+
+        footer p {
+            color: #a18b83;
+            font-size: 11px;
+        }
+
+        /* ANIMATION */
+
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 6%;
+            }
+
+            main {
+                padding: 40px 16px;
+            }
+
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Create a New Task</h1>
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+    <!-- HEADER -->
 
-    <form action="{{ url_for('add_task') }}" method="POST">
+    <header>
+        <nav class="navbar">
 
-        <label for="title">Task Title *</label>
-        <input
-            type="text"
-            id="title"
-            name="title"
-            required
-            maxlength="120"
-            placeholder="e.g. Finish portfolio"
-        >
+            <a href="/" class="logo">
+                TaskFlow<span>.</span>
+            </a>
 
-        <br><br>
+            <a href="/" class="nav-link">
+                ← Back to dashboard
+            </a>
 
-        <label for="description">Description</label>
-        <textarea
-            id="description"
-            name="description"
-            rows="4"
-            placeholder="Add more details..."
-        ></textarea>
+        </nav>
+    </header>
 
-        <br><br>
 
-        <label for="priority">Priority</label>
-        <select id="priority" name="priority">
-            <option value="Low">Low</option>
-            <option value="Medium" selected>Medium</option>
-            <option value="High">High</option>
-        </select>
+    <!-- MAIN CONTENT -->
 
-        <br><br>
+    <main>
 
-        <label for="due_date">Due Date</label>
-        <input type="date" id="due_date" name="due_date">
+        <div class="form-wrapper">
 
-        <br><br>
+            <div class="page-heading">
 
-        <button type="submit">Create Task</button>
-    </form>
+                <p class="eyebrow">Task Management</p>
 
-    <p><a href="{{ url_for('index') }}">Back to Dashboard</a></p>
+                <h1>Create a new task</h1>
+
+                <p class="subtitle">
+                    Every accomplishment starts with a small step.
+                </p>
+
+            </div>
+
+
+            <!-- ADD TASK FORM -->
+
+            <div class="form-card">
+
+                <form action="{{ url_for('add_task') }}" method="POST">
+
+                    <!-- TASK TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Task title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="What needs to be done?"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            placeholder="Add some details about your task..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- PRIORITY -->
+
+                    <div class="form-group">
+
+                        <label for="priority">
+                            Priority
+                        </label>
+
+                        <select id="priority" name="priority" required>
+
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- DUE DATE -->
+
+                    <div class="form-group">
+
+                        <label for="due_date">
+                            Due date
+                            <span class="optional">(optional)</span>
+                        </label>
+
+                        <input
+                            type="date"
+                            id="due_date"
+                            name="due_date"
+                        >
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="submit-button">
+                            + Add Task
+                        </button>
+
+                        <a href="/" class="back-link">
+                            Cancel and return to dashboard
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>TaskFlow · Stay organised, one task at a time.</p>
+    </footer>
+
 </body>
 </html>

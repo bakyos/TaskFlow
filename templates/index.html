@@ -3,12 +3,15 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>TaskFlow | Dashboard</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background-color: #022E4C;
@@ -21,6 +24,8 @@
             max-width: 900px;
             margin: 0 auto;
         }
+
+        /* HEADER */
 
         header {
             display: flex;
@@ -35,13 +40,37 @@
             margin-bottom: 8px;
         }
 
-        .button {
+        /* GENERAL BUTTONS */
+
+        .button,
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        /* ADD TASK */
+
+        .add-button {
             background-color: #56061d;
             color: #e2d9cb;
-            padding: 12px 18px;
-            border-radius: 8px;
-            text-decoration: none;
         }
+
+        .add-button:hover {
+            background-color: #720d2b;
+            transform: translateY(-2px);
+        }
+
+        /* STATISTICS */
 
         .stats {
             display: grid;
@@ -50,7 +79,8 @@
             margin-bottom: 30px;
         }
 
-        .stat, .task-card {
+        .stat,
+        .task-card {
             background-color: #517493;
             padding: 20px;
             border-radius: 12px;
@@ -59,6 +89,8 @@
         .stat p {
             margin-bottom: 0;
         }
+
+        /* TASK CARDS */
 
         .task-card {
             margin-bottom: 16px;
@@ -100,6 +132,83 @@
             border-radius: 12px;
         }
 
+        /* TASK FILTERS */
+
+        .task-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .task-filters a {
+            padding: 10px 18px;
+            border: 1px solid #517493;
+            border-radius: 8px;
+            color: #e2d9cb;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .task-filters a:hover,
+        .task-filters a.active {
+            background-color: #56061d;
+            border-color: #56061d;
+            color: #e2d9cb;
+        }
+
+        /* TASK ACTIONS */
+
+        .task-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .task-actions form {
+            margin: 0;
+        }
+
+        /* EDIT BUTTON */
+
+        .edit-button {
+            background-color: #e2d9cb;
+            color: #022E4C;
+        }
+
+        .edit-button:hover {
+            background-color: #d1c4b2;
+            transform: translateY(-2px);
+        }
+
+        /* DELETE BUTTON */
+
+        .delete-button {
+            background-color: transparent;
+            color: #e2d9cb;
+            border: 1px solid #e2d9cb;
+        }
+
+        .delete-button:hover {
+            background-color: #56061d;
+            border-color: #56061d;
+        }
+
+        /* STATUS BUTTON */
+
+        .status-button {
+            background-color: #3d617f;
+            color: #ffffff;
+            border: 1px solid #e2d9cb;
+        }
+
+        .status-button:hover {
+            background-color: #294e6c;
+        }
+
+        /* MOBILE */
+
         @media (max-width: 600px) {
             body {
                 padding: 24px 16px;
@@ -108,56 +217,54 @@
             .stats {
                 grid-template-columns: 1fr;
             }
+
+            header {
+                align-items: flex-start;
+            }
+
+            .task-actions {
+                flex-direction: column;
+            }
+
+            .task-actions a,
+            .task-actions button,
+            .task-actions form {
+                width: 100%;
+            }
         }
-
-        .task-filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 20px 0;
-        }
-
-        .task-filters a {
-          padding: 10px 18px;
-          border: 1px solid #517493;
-          border-radius: 8px;
-          color: #e2d9cb;
-          text-decoration: none;
-          transition: background-color 0.2s ease,
-          color 0.2s ease;
-          }
-
-        .task-filters a:hover,
-        .task-filters a.active
-        {
-         background-color: #56061d;
-         border-color: #56061d;
-         color: #e2d9cb;
-           }
 
     </style>
 </head>
 
 <body>
+
     <main class="container">
+
+        <!-- HEADER -->
 
         <header>
             <div>
                 <h1>TaskFlow</h1>
-                <p class="muted">Your personal task management dashboard </p>
+                <p class="muted">
+                    Your personal task management dashboard
+                </p>
             </div>
 
-            <a class="button" href="{{ url_for('add_task') }}">
+            <a class="button add-button"
+               href="{{ url_for('add_task') }}">
                 + Add New Task
             </a>
         </header>
 
+
+        <!-- STATISTICS -->
+
         <section class="stats">
+
             <div class="stat">
                 <h2>{{ tasks|length }}</h2>
                 <p>Total Tasks</p>
             </div>
-
 
             <div class="stat">
                 <h2>{{ pending_count }}</h2>
@@ -168,103 +275,162 @@
                 <h2>{{ completed_count }}</h2>
                 <p>Completed Tasks</p>
             </div>
+
         </section>
 
 
-<nav class="task-filters">
-    <a href="{{ url_for('index') }}"
-       class="{% if status_filter == 'All' %}active{% endif %}">
-        All Tasks
-    </a>
+        <!-- TASK FILTERS -->
 
-    <a href="{{ url_for('index', status='Pending') }}"
-       class="{% if status_filter == 'Pending' %}active{% endif %}">
-        Pending
-    </a>
+        <nav class="task-filters">
 
-    <a href="{{ url_for('index', status='Completed') }}"
-       class="{% if status_filter == 'Completed' %}active{% endif %}">
-        Completed
-    </a>
-</nav>
+            <a href="{{ url_for('index') }}"
+               class="{% if status_filter == 'All' %}active{% endif %}">
+                All Tasks
+            </a>
 
+            <a href="{{ url_for('index', status='Pending') }}"
+               class="{% if status_filter == 'Pending' %}active{% endif %}">
+                Pending
+            </a>
+
+            <a href="{{ url_for('index', status='Completed') }}"
+               class="{% if status_filter == 'Completed' %}active{% endif %}">
+                Completed
+            </a>
+
+        </nav>
+
+
+        <!-- TASK LIST -->
 
         <section>
+
             <h2>My Tasks</h2>
 
             {% if tasks %}
+
                 {% for task in tasks %}
+
                     <article class="task-card {% if task['status'] == 'Completed' %}completed{% endif %}">
 
                         <div class="task-top">
+
                             <h3>{{ task["title"] }}</h3>
 
                             <span class="badge">
                                 {{ task["priority"] }} Priority
                             </span>
+
                         </div>
 
+
                         {% if task["description"] %}
+
                             <p>{{ task["description"] }}</p>
+
                         {% endif %}
+
 
                         <p>
                             <strong>Status:</strong>
                             {{ task["status"] }}
                         </p>
 
+
                         {% if task["due_date"] %}
+
                             <p>
                                 <strong>Due date:</strong>
                                 {{ task["due_date"] }}
                             </p>
+
                         {% endif %}
+
 
                         <p class="muted">
                             Created: {{ task["created_at"] }}
                         </p>
 
-                        <a href="{{ url_for('edit_task', task_id=task['id']) }}">
-                             Edit Task
-                        </a>
+
+                        <!-- TASK ACTION BUTTONS -->
+
+                        <div class="task-actions">
+
+                            <!-- EDIT -->
+
+                            <a href="{{ url_for('edit_task', task_id=task['id']) }}"
+                               class="action-button edit-button">
+                                Edit Task
+                            </a>
 
 
-                    <form
-                      action="{{ url_for('delete_task', task_id=task['id']) }}"
-                      method="POST"
-                      onsubmit="return confirm('Are you sure you want to delete this task?');">
-                      <button type="submit" class="delete-button">
-                         Delete Task
-                      </button>
-                    </form>
+                            <!-- DELETE -->
 
-                     <form
-                        action="{{ url_for('toggle_status', task_id=task['id']) }}"
-                         method="POST" >
-                        <button type="submit">
-                      {% if task["status"] == "Completed" %}
-                            Mark as Pending
-                            {% else %}
-                            Mark as Completed
-                            {% endif %}
-                        </button>
-                     </form>
+                            <form
+                                action="{{ url_for('delete_task', task_id=task['id']) }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this task?');">
 
+                                <button type="submit"
+                                        class="action-button delete-button">
+                                    Delete Task
+                                </button>
+
+                            </form>
+
+
+                            <!-- TOGGLE STATUS -->
+
+                            <form
+                                action="{{ url_for('toggle_status', task_id=task['id']) }}"
+                                method="POST">
+
+                                <button type="submit"
+                                        class="action-button status-button">
+
+                                    {% if task["status"] == "Completed" %}
+
+                                        Mark as Pending
+
+                                    {% else %}
+
+                                        Mark as Completed
+
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        </div>
 
                     </article>
+
                 {% endfor %}
 
+
             {% else %}
+
+                <!-- EMPTY STATE -->
+
                 <div class="empty-state">
+
                     <h3>No tasks yet</h3>
+
                     <p>Create your first task to get started.</p>
-                    <a class="button" href="{{ url_for('add_task') }}">
-                        Create Your First Task
+
+                    <a class="button add-button"
+                       href="{{ url_for('add_task') }}">
+                        + Create Your First Task
                     </a>
+
                 </div>
+
             {% endif %}
+
         </section>
 
     </main>
+
 </body>
 </html>
